@@ -1,17 +1,15 @@
 <p align="center">
-  <img src="assets/rx580.png" width="300" alt="Dual-fan Radeon RX 580 graphics card">
+  <img src="assets/rx580-header.svg" width="294" alt="Dual-fan Radeon RX 580 graphics card"><br>
+  <img src="assets/resizable-bar.png" width="460" alt="RX 580 — Resizable BAR">
 </p>
 <p align="center">
-  <img src="assets/resizable-bar.png" width="860" alt="RX 580 — Resizable BAR">
-</p>
-<p align="center">
-  <img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-E44736?style=flat-square">
-  <img alt="GPU: Radeon RX 580" src="https://img.shields.io/badge/Radeon-RX%20580-B31B26?style=flat-square">
-  <img alt="Diagnostic: Windows x64" src="https://img.shields.io/badge/diagnostic-Windows%20x64-2271B3?style=flat-square">
-  <a href="https://github.com/Aporis3674/RX580-ReBAR/issues"><img alt="Open reports" src="https://img.shields.io/github/issues/Aporis3674/RX580-ReBAR?style=flat-square&label=open%20reports&color=208864"></a>
+  <img alt="Status: experimental" src="https://img.shields.io/badge/ReBAR-experimental-E44736?style=flat-square">
+  <img alt="GPU: Radeon RX 580" src="https://img.shields.io/badge/GPU-RX%20580-B31B26?style=flat-square">
+  <img alt="Diagnostic: Windows x64" src="https://img.shields.io/badge/OS-Windows%20x64-2271B3?style=flat-square">
+  <a href="https://github.com/Aporis3674/RX580-ReBAR/issues"><img alt="Open reports" src="https://img.shields.io/github/issues/Aporis3674/RX580-ReBAR?style=flat-square&label=reports&color=208864"></a>
 </p>
 
-<h1 align="center">RX580-ReBAR</h1>
+
 <p align="center"><strong>Which motherboards can give a Radeon RX 580 access to a full-size BAR?</strong></p>
 <p align="center">
   <a href="#compatibility">Compatibility</a> ·
