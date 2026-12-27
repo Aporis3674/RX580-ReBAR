@@ -2,10 +2,30 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.measure_linux import bar0_bytes, measurements
+from tools.measure_linux import bar0_bytes, measurements, system_report
 
 
 class Resources(unittest.TestCase):
+    def test_report(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertIn("unavailable", list(system_report(root))[-1])
+            board = root / "sys/class/dmi/id"
+            board.mkdir(parents=True)
+            (board / "board_name").write_text("Example Board")
+            (board / "board_serial").write_text("PRIVATE")
+            (root / "proc").mkdir()
+            (root / "proc/cpuinfo").write_text("model name : CPU X\nSerial : PRIVATE")
+            gpu = root / "sys/bus/pci/devices/PRIVATE"
+            gpu.mkdir(parents=True)
+            for name, value in {"vendor":"0x1002", "device":"0x67df", "class":"0x030000",
+                                "resource":"e0000000 efffffff 200"}.items():
+                (gpu / name).write_text(value)
+            report = "\n".join(system_report(root))
+            for value in ("Example Board", "CPU X", "256 MiB", "unbound"):
+                self.assertIn(value, report)
+            self.assertNotIn("PRIVATE", report)
+
     def test_sizes(self):
         for mib in (256, 512, 2048, 4096, 8192):
             with self.subTest(mib=mib):

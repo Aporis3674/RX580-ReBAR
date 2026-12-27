@@ -1,7 +1,7 @@
 # Read the largest PCI memory range Windows assigned to each matching adapter.
 # No registry writes, firmware access, downloads or uploads.
 [CmdletBinding()]
-param()
+param([switch]$IncludeDriver)
 
 $ErrorActionPreference = 'Stop'
 if (-not [Environment]::Is64BitProcess) { throw 'Use 64-bit Windows PowerShell.' }
@@ -23,9 +23,17 @@ foreach ($device in $devices) {
     [byte[]]$bytes = [regex]::Matches($Matches[1], '..') | ForEach-Object {
         [Convert]::ToByte($_.Value, 16)
     }
-    [pscustomobject]@{
+    $result = [ordered]@{
         Adapter = $device.FriendlyName
         Status = $device.Status
         LargestMemoryRangeMiB = (Get-LargestMemoryRange $bytes) / 1MB
     }
+    if ($IncludeDriver) {
+        $result.DriverVersion = 'unknown'
+        try {
+            $version = (Get-PnpDeviceProperty -InstanceId $device.InstanceId -KeyName DEVPKEY_Device_DriverVersion).Data
+            if ($version) { $result.DriverVersion = $version }
+        } catch { }
+    }
+    [pscustomobject]$result
 }

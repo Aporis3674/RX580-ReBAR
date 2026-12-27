@@ -10,6 +10,31 @@
 </p>
 <p align="center"><strong>English</strong> · <a href="README.fa.md" lang="fa">فارسی</a></p>
 
+## [Report your RX 580 setup](https://github.com/Aporis3674/RX580-ReBAR/issues/new?template=compatibility.yml)
+
+**Even a 256 MiB result helps.** Use your current settings. No BIOS changes, USB boot or EFI files needed.
+
+1. [Download the ZIP](https://github.com/Aporis3674/RX580-ReBAR/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `tools`.
+2. Run **one** command for your OS. It prints a local summary and sends nothing.
+
+**Windows · 64-bit PowerShell**
+
+```powershell
+.\tools\Report-RadeonBar.ps1
+```
+
+**Linux · Python 3**
+
+```sh
+python3 tools/measure_linux.py --report
+```
+
+3. Review the output. [Open the report form](https://github.com/Aporis3674/RX580-ReBAR/issues/new?template=compatibility.yml), put your board and GPU model in the title, paste the summary into **System report**, select physical VRAM and outcome, then submit. Choose **Baseline only** for your current setup without an experiment.
+
+Issues are public. Remove personal details, serial numbers and device paths. If scripts are blocked, [check manually](#windows) and type what you know. Use **Unknown** for missing details. BAR size alone cannot tell you the card’s VRAM.
+
+---
+
 <p align="center"><strong>Which motherboards can give a Radeon RX 580 access to a full-size BAR?</strong></p>
 <p align="center">
   <a href="#compatibility">Compatibility</a> ·

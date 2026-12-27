@@ -1,38 +1,42 @@
 name: RX 580 compatibility report
 description: Share a baseline, a successful boot, or a failure.
-title: "[Compatibility] Board model / RX 580 VRAM"
+title: "[Compatibility] Board model / GPU model"
 body:
   - type: markdown
     attributes:
       value: |
-        Use your current settings. Please remove serial numbers, usernames and device instance paths.
-  - type: input
-    id: board
-    attributes:
-      label: Motherboard, revision and BIOS version
-    validations:
-      required: true
-  - type: input
-    id: gpu
-    attributes:
-      label: GPU model, VRAM and PCI vendor and device ID
-    validations:
-      required: true
-  - type: input
-    id: system
-    attributes:
-      label: CPU, operating system and graphics driver version
-    validations:
-      required: true
+        [Quick guide](https://github.com/Aporis3674/RX580-ReBAR#report-your-rx-580-setup) · [راهنمای فارسی](https://github.com/Aporis3674/RX580-ReBAR/blob/main/README.fa.md)
+        Replace the title with your board and GPU model. This issue is public. Remove serial numbers, usernames, device paths and recovery keys.
   - type: textarea
-    id: boot
+    id: report
     attributes:
-      label: Boot configuration and method
-      description: Include UEFI or legacy mode, Above 4G Decoding, CSM, and tool version if applicable. Unknown is fine.
+      label: System report / مشخصات سیستم
+      description: Paste the summary here or enter what you know manually. Persian and English are welcome.
+      placeholder: |
+        Board and revision, BIOS
+        CPU and OS
+        GPU model, PCI ID, driver version and status
+        Largest GPU range in MiB or measurement error
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: vram
+    attributes:
+      label: VRAM / حافظه‌ی واقعی کارت
+      description: Use the card capacity, not the measured BAR size.
+      options:
+        - 4 GiB
+        - 8 GiB
+        - Other
+        - Unknown
+    validations:
+      required: true
   - type: dropdown
     id: result
     attributes:
-      label: Outcome
+      label: Outcome / نتیجه
+      description: Choose Baseline only if you just checked the current setup.
       options:
         - Baseline only
         - Probe only
@@ -45,10 +49,8 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: Measurements and errors
-      description: Include the largest GPU range in MiB, driver status and any symptoms. If boot failed, describe recovery.
-    validations:
-      required: true
+      label: Optional boot details and errors / توضیحات اختیاری
+      description: Include UEFI or legacy, Above 4G Decoding, CSM, tool version, before and after measurements, errors and recovery if known.
   - type: textarea
     id: benchmark
     attributes:
