@@ -16,6 +16,9 @@ jobs:
           python-version: '3.12'
       - name: Windows resource fixtures
         run: ./tests/Test-Resources.ps1
+      - name: GitHub draft URL fixtures
+        shell: powershell
+        run: ./tests/Test-ReportUrl.ps1
       - name: PCI address planner fixtures
         run: ./tests/Test-Planner.ps1
       - name: Linux sysfs fixtures

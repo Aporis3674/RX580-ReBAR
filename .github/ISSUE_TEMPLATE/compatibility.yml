@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         [Quick guide](https://github.com/Aporis3674/RX580-ReBAR#report-your-rx-580-setup) · [راهنمای فارسی](https://github.com/Aporis3674/RX580-ReBAR/blob/main/README.fa.md)
-        Replace the title with your board and GPU model. This issue is public. Remove serial numbers, usernames, device paths and recovery keys.
+        Check the board and GPU in the title, confirm VRAM and select the outcome. This issue is public. Remove serial numbers, usernames, device paths and recovery keys.
   - type: textarea
     id: report
     attributes:

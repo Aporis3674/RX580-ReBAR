@@ -14,8 +14,17 @@
 
 **Even a 256 MiB result helps.** Use your current settings. No BIOS changes, USB boot or EFI files needed.
 
-1. [Download the ZIP](https://github.com/Aporis3674/RX580-ReBAR/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `tools`.
-2. Run **one** command for your OS. It prints a local summary and sends nothing.
+### Windows · double-click to open a draft
+
+1. [Download the ZIP](https://github.com/Aporis3674/RX580-ReBAR/archive/refs/heads/main.zip) and extract the **whole folder**. Keep `tools` next to the BAT file.
+2. Double-click [Open-GitHub-Report.bat](Open-GitHub-Report.bat). Sign in to GitHub if prompted. The link includes the title, system summary and driver-reported VRAM when available.
+3. Check the details, select **Outcome** and submit only when ready. Pick **Baseline only** if you just checked the current setup.
+
+Opening the draft sends the hardware details to GitHub in the URL, which may remain in browser history. The BAT never submits an issue. It uses PowerShell execution policy Bypass for this process only. Review the [launcher](tools/Open-GitHubReport.ps1) and [report code](tools/Report-RadeonBar.ps1) before running.
+
+### Manual option · review locally first
+
+Open a terminal in the extracted folder containing `tools`. Run **one** command for your OS. It prints a local summary and sends nothing.
 
 **Windows · 64-bit PowerShell**
 
@@ -29,7 +38,7 @@
 python3 tools/measure_linux.py --report
 ```
 
-3. Review the output. [Open the report form](https://github.com/Aporis3674/RX580-ReBAR/issues/new?template=compatibility.yml), put your board and GPU model in the title, paste the summary into **System report**, select physical VRAM and outcome, then submit. Choose **Baseline only** for your current setup without an experiment.
+Review the output. [Open the report form](https://github.com/Aporis3674/RX580-ReBAR/issues/new?template=compatibility.yml), put your board and GPU model in the title, paste the summary into **System report**, select physical VRAM and outcome, then submit.
 
 Issues are public. Remove personal details, serial numbers and device paths. If scripts are blocked, [check manually](#windows) and type what you know. Use **Unknown** for missing details. BAR size alone cannot tell you the card’s VRAM.
 
