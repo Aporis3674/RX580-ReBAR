@@ -31,6 +31,7 @@ We’re building a public compatibility map for RX 580 owners. Our goal is to ma
 | Your goal | Where to start |
 | --- | --- |
 | Measure an existing setup | [Windows](#windows) · [Linux](#linux) |
+| Look for room for a larger BAR | [Windows address planner](#windows-address-planner) |
 | Compare your board with the reference PC | [Firmware, driver and results](reports/asus-h110-plus.md) |
 | Reproduce the USB build without booting it | [Build and simulator guide](experimental/h110/README.md) |
 | Add a motherboard | [Evidence checklist](CONTRIBUTING.md) · [Report form](https://github.com/Aporis3674/RX580-ReBAR/issues/new?template=compatibility.yml) |
@@ -75,6 +76,20 @@ The script currently recognizes PCI ID `1002:67DF`, which is shared by several P
 
 **If scripts are blocked**, leave the security policy in place. Open Device Manager → Display adapters → your Radeon → Properties → Resources. Record the largest memory range for the GPU itself. Its size in bytes is the end address minus the start address plus one. The parent PCI bridge can include additional ranges.
 
+### Windows address planner
+
+Run the [read-only planner](tools/Find-RadeonBar.ps1) from the project root in 64-bit PowerShell. Choose the target yourself. Use `4096` for a 4 GiB card, `8192` for 8 GiB or `512` for a smaller trial. The PCI ID alone cannot establish VRAM capacity or supported resize codes.
+
+```powershell
+.\tools\Find-RadeonBar.ps1 -TargetMiB 8192
+```
+
+The planner follows a single healthy matching adapter through one PCI bridge to an ACPI root. It reads translated Windows resources and looks above 4 GiB for the first size-aligned gap within one root range. It keeps existing allocations, RAM and reserved ranges occupied and requires room for an adjacent 2 MiB companion. See [the search logic](tools/AddressPlan.ps1), [fixtures](tests/Test-Planner.ps1) and [Windows descriptor format](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/ns-wdm-_cm_partial_resource_descriptor).
+
+- **Candidate only** means the gap fits the observed Windows map. Never program these addresses into EFI. This snapshot cannot confirm firmware reservations, PCI translation, bridge forwarding, BAR capabilities or the next boot's layout.
+- **Requested size already met or exceeded** means the largest observed GPU range is already large enough.
+- If no gap fits or the layout is unsupported, report the error. There is no fallback address. The planner does not change the USB profile or any PCI settings.
+
 ### Linux
 
 From the project root, run this with Python 3 and a mounted [PCI sysfs](https://docs.kernel.org/PCI/sysfs-pci.html).
@@ -99,6 +114,7 @@ For performance comparisons, use the same scene, resolution, quality settings, f
 - [x] Provide a read-only Windows measurement tool.
 - [x] Rebuild the [automatic USB profile](experimental/h110/) from source and verify its SHA-256 against the tested binary.
 - [x] Test Windows resource decoding and Linux sysfs parsing with synthetic data.
+- [x] Suggest a candidate address from a live Windows resource map without writing hardware.
 - [ ] Collect independent results on additional boards and both VRAM capacities.
 - [ ] Build a simulator test case from each distinct resource layout.
 - [ ] Validate a portable address-selection method against host bridge windows and reserved ranges before enabling writes.

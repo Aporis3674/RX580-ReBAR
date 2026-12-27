@@ -1,4 +1,4 @@
-function Get-LargestMemoryRange {
+function Get-MemoryRanges {
     param([byte[]]$Data)
     # One CM_FULL_RESOURCE_DESCRIPTOR, followed by 20-byte x64 descriptors.
     if ($Data.Length -lt 20 -or [BitConverter]::ToUInt32($Data, 0) -ne 1) {
@@ -6,7 +6,6 @@ function Get-LargestMemoryRange {
     }
     $count = [BitConverter]::ToUInt32($Data, 16)
     if ($count -gt (($Data.Length - 20) / 20)) { throw 'Truncated resource list.' }
-    [long]$largest = 0
     for ($index = 0; $index -lt $count; $index++) {
         $offset = 20 + 20 * $index
         $kind = $Data[$offset]
@@ -20,10 +19,20 @@ function Get-LargestMemoryRange {
                 2048 { 32 }
                 default { throw 'Unknown large memory descriptor.' }
             }
+            if ($length -gt ([long]::MaxValue -shr $shift)) { throw 'Length overflow.' }
             $length = $length -shl $shift
         }
-        if ($length -gt $largest) { $largest = $length }
+        $start = [BitConverter]::ToUInt64($Data, ($offset + 4))
+        if ($length -le 0 -or $start -gt ([long]::MaxValue - $length)) {
+            throw 'Invalid or overflowing memory range.'
+        }
+        [pscustomobject]@{ Start = [long]$start; Limit = ([long]$start + $length); Length = $length }
     }
+}
+
+function Get-LargestMemoryRange {
+    param([byte[]]$Data)
+    $largest = (Get-MemoryRanges $Data | Sort-Object Length -Descending | Select-Object -First 1).Length
     if ($largest -le 0) { throw 'No memory range found.' }
     return $largest
 }

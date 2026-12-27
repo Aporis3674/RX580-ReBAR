@@ -16,6 +16,8 @@ jobs:
           python-version: '3.12'
       - name: Windows resource fixtures
         run: ./tests/Test-Resources.ps1
+      - name: PCI address planner fixtures
+        run: ./tests/Test-Planner.ps1
       - name: Linux sysfs fixtures
         run: python -m unittest discover -s tests -v
       - name: Get the reference compiler
