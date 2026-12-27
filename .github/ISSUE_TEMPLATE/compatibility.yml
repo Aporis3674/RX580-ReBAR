@@ -1,0 +1,56 @@
+name: RX 580 compatibility report
+description: Share a baseline, a successful boot, or a failure.
+title: "[Compatibility] Board model / RX 580 VRAM"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use your current settings. Please remove serial numbers, usernames and device instance paths.
+  - type: input
+    id: board
+    attributes:
+      label: Motherboard, revision and BIOS version
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU model, VRAM and PCI vendor and device ID
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: CPU, operating system and graphics driver version
+    validations:
+      required: true
+  - type: textarea
+    id: boot
+    attributes:
+      label: Boot configuration and method
+      description: Include UEFI or legacy mode, Above 4G Decoding, CSM, and tool version if applicable. Unknown is fine.
+  - type: dropdown
+    id: result
+    attributes:
+      label: Outcome
+      options:
+        - Baseline only
+        - Probe only
+        - Larger range confirmed in the operating system
+        - No change
+        - Boot failure or driver error
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Measurements and errors
+      description: Include the largest GPU range in MiB, driver status and any symptoms. If boot failed, describe recovery.
+    validations:
+      required: true
+  - type: textarea
+    id: benchmark
+    attributes:
+      label: Optional benchmark
+      description: Include settings, frame cap, VSync and individual runs for each configuration.
