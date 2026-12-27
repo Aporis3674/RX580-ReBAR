@@ -1,6 +1,6 @@
 <p align="center">
   <img src="assets/rx580-header.svg" width="294" alt="Dual-fan Radeon RX 580 graphics card"><br>
-  <img src="assets/resizable-bar.png" width="460" alt="RX 580 — Resizable BAR">
+  <img src="assets/rx580-wordmark.png" width="460" alt="RX 580 — Resizable BAR">
 </p>
 <p align="center">
   <img alt="Status: experimental" src="https://img.shields.io/badge/ReBAR-experimental-E44736?style=flat-square">
