@@ -15,7 +15,8 @@
   <a href="#compatibility">Compatibility</a> ·
   <a href="#check-your-card">Check your card</a> ·
   <a href="https://github.com/Aporis3674/RX580-ReBAR/issues/new?template=compatibility.yml">Report a system</a> ·
-  <a href="#development">Development</a>
+  <a href="experimental/h110/README.md">Build &amp; test</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 We’re building a public compatibility map for RX 580 owners. Our goal is to make Resizable BAR work across as many motherboard, firmware and driver combinations as possible. A report from a machine that stays at **256 MiB** is just as useful as a successful boot.
@@ -23,7 +24,16 @@ We’re building a public compatibility map for RX 580 owners. Our goal is to ma
 **First confirmed result** — Windows assigned an **8 GiB** BAR to an 8 GiB RX 580 on an ASUS H110-PLUS. The driver started without a device error. We have one tested configuration so far.
 
 > [!WARNING]
-> The tool in this repository only reads Windows resource assignments. The experimental firmware linked below uses addresses specific to one machine. Reusing them on another PC could cause a black screen, a boot failure or a resource conflict. No universal EFI installer is available here.
+> The inspection tools are read-only. The experimental H110 firmware can write PCI registers and uses addresses specific to one machine. Reusing them on another PC could cause a black screen, a boot failure or a resource conflict. No universal EFI installer is available here.
+
+## Start here
+
+| Your goal | Where to start |
+| --- | --- |
+| Measure an existing setup | [Windows](#windows) · [Linux](#linux) |
+| Compare your board with the reference PC | [Firmware, driver and results](reports/asus-h110-plus.md) |
+| Reproduce the USB build without booting it | [Build and simulator guide](experimental/h110/README.md) |
+| Add a motherboard | [Evidence checklist](CONTRIBUTING.md) · [Report form](https://github.com/Aporis3674/RX580-ReBAR/issues/new?template=compatibility.yml) |
 
 ## Compatibility
 
@@ -37,8 +47,10 @@ Resizable BAR changes how much video memory the CPU can address through the PCIe
 
 ## Check your card
 
+### Windows
+
 1. Download the [source ZIP](https://github.com/Aporis3674/RX580-ReBAR/archive/refs/heads/main.zip) and extract it.
-2. Review [Measure-RadeonBar.ps1](tools/Measure-RadeonBar.ps1). Open a 64-bit PowerShell terminal in the extracted project folder.
+2. Review [Measure-RadeonBar.ps1](tools/Measure-RadeonBar.ps1) and [ResourceList.ps1](tools/ResourceList.ps1). Keep them together. Open a 64-bit PowerShell terminal in the extracted project folder.
 3. Run the command below. It reads local device information and sends nothing over the network.
 
 ```powershell
@@ -63,6 +75,16 @@ The script currently recognizes PCI ID `1002:67DF`, which is shared by several P
 
 **If scripts are blocked**, leave the security policy in place. Open Device Manager → Display adapters → your Radeon → Properties → Resources. Record the largest memory range for the GPU itself. Its size in bytes is the end address minus the start address plus one. The parent PCI bridge can include additional ranges.
 
+### Linux
+
+From the project root, run this with Python 3 and a mounted [PCI sysfs](https://docs.kernel.org/PCI/sysfs-pci.html).
+
+```sh
+python3 tools/measure_linux.py
+```
+
+The [Linux reader](tools/measure_linux.py) uses the first row of the PCI resource file for BAR0 and reports the bound driver for each matching display adapter. A zero or hidden address produces an error. This reader has synthetic test coverage only. Linux hardware reports are welcome.
+
 ## Add your result
 
 [**Open a compatibility report →**](https://github.com/Aporis3674/RX580-ReBAR/issues/new?template=compatibility.yml)
@@ -75,11 +97,13 @@ For performance comparisons, use the same scene, resolution, quality settings, f
 
 - [x] Verify a boot with BAR0 moved from below 4 GiB to an 8 GiB window on H110-PLUS.
 - [x] Provide a read-only Windows measurement tool.
+- [x] Rebuild the [automatic USB profile](experimental/h110/) from source and verify its SHA-256 against the tested binary.
+- [x] Test Windows resource decoding and Linux sysfs parsing with synthetic data.
 - [ ] Collect independent results on additional boards and both VRAM capacities.
 - [ ] Build a simulator test case from each distinct resource layout.
 - [ ] Validate a portable address-selection method against host bridge windows and reserved ranges before enabling writes.
 
-The [reference implementation and simulator](https://github.com/Aporis3674/ReBarLab/tree/d4805f9eee061db1db96408fb6afdb1a1ba2025c/experimental-h110-8g) are preserved in a separate experimental branch. See [ReBarLab PR #1](https://github.com/eduhd2412/ReBarLab/pull/1) for the upstream discussion.
+The [automatic USB source](experimental/h110/src/h110.c), [Windows switch](experimental/h110/ReBAR.bat) and [32 simulated checks](experimental/h110/tests/profile.c) live here. The switch is tied to the exact reference EFI hash. A freshly staged package starts with writes disabled. See [verification runs](https://github.com/Aporis3674/RX580-ReBAR/actions/workflows/verify.yml) and the [earlier one-shot experiment](https://github.com/eduhd2412/ReBarLab/pull/1).
 
 ## Credits
 

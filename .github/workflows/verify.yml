@@ -1,0 +1,24 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Windows resource fixtures
+        run: ./tests/Test-Resources.ps1
+      - name: Linux sysfs fixtures
+        run: python -m unittest discover -s tests -v
+      - name: Get the reference compiler
+        run: python -m pip install --only-binary=:all: --no-deps --target "$env:RUNNER_TEMP/compiler" ziglang==0.14.1
+      - name: Build, simulate and compare the EFI hash
+        run: python experimental/h110/verify.py "$env:RUNNER_TEMP/compiler/ziglang/zig.exe"

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.obj
+*.dll
+*.lib
+*.efi
+*.log
+RB8.AUTO
+RB8.OFF
+experimental/h110/build/
+experimental/h110/sim/
