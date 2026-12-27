@@ -8,7 +8,7 @@
   <img alt="Diagnostic: Windows x64" src="https://img.shields.io/badge/OS-Windows%20x64-2271B3?style=flat-square">
   <a href="https://github.com/Aporis3674/RX580-ReBAR/issues"><img alt="Open reports" src="https://img.shields.io/github/issues/Aporis3674/RX580-ReBAR?style=flat-square&label=reports&color=208864"></a>
 </p>
-
+<p align="center"><strong>English</strong> · <a href="README.fa.md" lang="fa">فارسی</a></p>
 
 <p align="center"><strong>Which motherboards can give a Radeon RX 580 access to a full-size BAR?</strong></p>
 <p align="center">
